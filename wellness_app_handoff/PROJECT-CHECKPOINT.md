@@ -1,6 +1,6 @@
 # Wellness App — Project Checkpoint
 
-**Son güncelleme:** 2026-09-02
+**Son güncelleme:** 2026-09-18
 
 ## Kalıcı çalışma ilkesi — "Görünür sonuç kuralı" (2026-09-01, ürün sahibi)
 Her iş bloğu telefonda görülebilir bir ekran/ekran parçasıyla biter; soyut ara
@@ -66,14 +66,121 @@ hero yönü; §3'ün koyu hero scrim'ine zaten izin verdiği düzeltmesiyle birl
   yoksa eski havuza düşer. **Açık kalem:** hero artık 9 bitki arasında dönüyor
   (~9 günde bir tekrar); kalan 26 görsel üretildikçe havuz genişler.
 
-**Açık kalem — Cinzel small caps:** Cinzel majüskül bir ailedir, küçük harfleri
-small caps görünür. Telefonda görülüp onaylanmalı (15 EK-B §B.5).
+**~~Açık kalem — Cinzel small caps~~ KAPANDI (2026-09-18):** ürün sahibi
+Cinzel'i bıraktı; display ailesi **Cormorant Garamond 600** oldu (gerçek
+minüskül). Bkz. aşağıdaki "Görsel esnetme" bloğu.
 
 **Açık kalem — gerçek blur:** cam yüzeyler ön-tonlanmış (04 §6.3 yolu);
 `expo-blur` bağımlılık onayı beklemede. Onaylanırsa yalnız `Surface` içi değişir.
 
 **Açık kalem — Android glow:** gölge tabanlı glow Android'de görünmüyor; ürün
 ekranında glow degrade katmanı olarak kullanıldı (hero ışık huzmesi).
+
+## Görsel esnetme + dört ekranın giydirilmesi (2026-09-18, ürün sahibi kararı)
+
+Kanon "görsel zenginliği" kural kural kısıtlarken ürünün kendi sinematik
+kimliğini de kısıtlar hâle gelmişti. Ürün sahibi dört kalemi esnetti ve kalan
+üç tab'ı aynı dile bağlattı. Kanon kaydı: **15 §16 GÖRSEL ESNETME** (belgenin
+sonunda; çelişen eski maddeler bulundukları yerde `superseded by §16` işaretli).
+
+**Depo durumu:** kanon + bu kayıt kök depoda `main`'e commit'lendi (docs
+commit'leri bu depoda doğrudan `main`'de yaşıyor — mevcut düzen). **Mobile
+uygulaması (`mobile/`, branch `master`) HENÜZ COMMIT EDİLMEDİ**; push ve merge
+ürün sahibi onayıyla.
+
+**BÖLÜM 1 — esneyen dört kalem.** (1) Koyuluk artık yalnız VisualPanel'de değil,
+hero ve görsel ağırlıklı bölümlerde de kullanılabilir — navigasyon, tab bar, form
+ve uzun okuma yüzeyleri AÇIK kalır, AA korunur. (2) Glow yalnız selected/active
+değil, hero ve ceremonial/celestial bölümlerde ambient ışık olarak da
+kullanılabilir (bütçe aynı: viewport başına en fazla 2 kaynak). (3) Tek-accent
+gevşedi: ekran başına bir ana accent + bir altın vurgu. (4) 04'ün cam/gölge/glow
+renkleri mor-gece ve altın ailesini de içerebilir. **Dokunulmazlar** (güvenlik
+notice'ları, T0 toksik dışlama, tıbbi iddia/doz yasağı, astrolojide kesin öngörü
+yasağı, 4-tab, reduced-motion, bilimsel ad görünürlüğü, AA, ekran başına ≤2
+animasyonlu öğe) aynen duruyor.
+
+**BÖLÜM 2 — tipografi.** Cinzel + Jost → **Cormorant Garamond 600** (display) ·
+**Spectral 400/500** (gövde/okuma + ui) · **Cormorant Garamond italik** (bilimsel
+ad) · **Caveat 500** (yalnız günün sözü). Fraunces/Lora/Playfair/Inter zaten
+yoktu; Cinzel ve Jost da bağımlılıklardan çıkarıldı (6 font asset, bütçe aynı).
+Cormorant için harf aralığı 0.03em → 0.01em, bilimsel ad 15 → 16px (optik
+telafi). Türkçe kapsam altı kesimin TTF cmap'i okunarak doğrulandı — `ğüşıöç
+İĞÜŞÖÇ` tam, `Â Î Û` da var; kabul kriteri sözcükleri ("Öksürük Otu Çiçeği",
+"Şeytan Pençesi") harf harf geçti. 03, 12, 14, 16, ASSET-LICENSES ve
+THIRD_PARTY_NOTICES buna göre güncellendi.
+
+**BÖLÜM 3 — dört ekran, "Büyülü" yön.** EK-D'nin katmansız hero'su geçersiz:
+hero yeniden tam genişlik (kenar boşluğu sıfır, üst ~%40, köşe yuvarlaması
+yalnız altta), üstünde **aşağı koyulaşan mor-gece scrim** (cam plaka YOK), ad
+doğrudan scrim üzerinde büyük beyaz Cormorant, altında italik bilimsel ad açık
+lila. Üst köşeden inen **radyal altın ışık** ambient katmanla aynı bantta nefes
+alıyor. Tarih + ay çipi hero'nun içinde, üst köşelerde; ay çipi altın vurgulu
+(beyaz çip yok). Zemin lila-krem gradient + doku; kartlar yarı saydam beyaz +
+altın hairline; söz kartında parşömen dokusu belirginleşti (0.05 → 0.08).
+**Keşif** ScreenShell + exploreSpec + ambient zemine retrofit edildi ve bitki
+kartları PlantCard ızgarasına geçti (eski `Text role` alias'ı ve ham
+fontWeight/borderWidth borcu bitti — token-gate istisnası kaldırıldı).
+**Bahçe ve Sohbet** de aynı kabuk + zemin; boş durumları artık zemin
+tonlamasının üstünde yaşıyor ve "yakında" etiketi duruyor.
+
+**Kontrast — ölçüm yerine token.** Scrim iki parça: tüm paneldeki atmosfer
+(şeffaf → 0.52, görseli boğmaz) ve **ada bağlı metin bandı** (0.88 → 0.94,
+üstünde 48pt geçiş şeridiyle atmosfere eriyor). Bant katman sırasının en
+üstünde olduğu için yazının altındaki opaklık ekran boyundan, Dynamic Type
+ölçeğinden, satır sayısından ve görselden bağımsız — ad **11.4:1**, bilimsel ad
+**7.3:1**, çip **7.3:1**. Yeni kalıcı kapı
+`__tests__/hero-scrim-contrast.test.ts`. EK-C'nin piksel ölçüm hattı ve EK-D'nin
+krem şerit testi **uykuya alındı, silinmedi**.
+
+*Yol üstünde yakalanan hata:* ilk uygulamada scrim tek parçaydı ve koyu ucu
+panelin yüzdesine bağlıydı. 280pt'lik kısa bir hero'da iki satırlık bir ad o
+ucun ÜSTÜNE çıkıyordu (opaklık ~0.58 → beyaz yazı ~3:1, AA fail). Bant ada
+bağlanarak düzeltildi; test artık yüzde tabanlı bir hesabın geri gelmesini de
+yakalıyor.
+
+**Yürürlükte kalan:** EK-D §D.4 — günün kartı havuzu görseli olan bitkilerle
+sınırlı, güvenlik filtresi önce uygulanır.
+
+**Doğrulama (mobile):** `npx tsc --noEmit` temiz · `npm run lint` + token-gate
+temiz (Keşif'in ham fontWeight/borderWidth istisnası kaldırıldı) · `npm test`
+**280 geçti / 25 uykuda** (2 suite `describe.skip`).
+
+**Dokunulan dosyalar.** Kök: `docs/design/03, 04, 12, 14, 15, 16` ·
+`docs/legal/ASSET-LICENSES.md` · bu kayıt. Mobile: `tokens.json` (+üretilmiş
+`primitive.generated.ts`) · `theme/typography.ts` · `theme/semantic.ts` ·
+`app/_layout.tsx` · `app/(tabs)/_layout.tsx` · dört tab ekranı ·
+`domain-ui/daily-herb-hero.tsx` · `components/states/state-scaffold.tsx` ·
+`content/shell-copy.ts` · `dev-gallery.tsx` · `scripts/check-tokens.mjs` ·
+`THIRD_PARTY_NOTICES.md` · `package.json` · beş test + yeni
+`__tests__/hero-scrim-contrast.test.ts`.
+
+### Açık kalemler (bu tur)
+
+1. **TELEFONDA GÖRÜLMEDİ — en öncelikli.** Blok cihazda hiç çalıştırılmadı.
+   Ürün sahibi gözüyle karara bağlanacaklar: Cormorant'ın ekrandaki ağırlığı ve
+   okunurluğu (küçük x-yüksekliği), Spectral'in gövde metninde tonu, scrim'in
+   bitki görselini ne kadar örttüğü, altın ışığın gücü ve nefes hızı, ay çipinin
+   altın vurgusu.
+2. **Mobile commit edilmedi.** `mobile/` deposu `master` üzerinde kirli; branch
+   + commit + PR ürün sahibi talimatı bekliyor.
+3. **Keşif ızgarası ölçülmedi.** Bitki kartları 2 kolona (geniş ekranda 3)
+   geçti; kart yüksekliği ve görsel en-boyu cihazda kontrol edilmeli.
+4. **Uyuyan hatlar.** EK-C piksel ölçüm hattı (`measure-hero-contrast.py`,
+   `hero-text-contrast`) ve EK-D krem şerit testi (`hero-strip-contrast`)
+   `describe.skip` ile duruyor; `material.heroTextSafety` ve `heroStrip`
+   token grupları da yerinde ama okunmuyor. Yerleşim geri dönerse açılır.
+5. **Devralınan açık kalemler** (bu turda kapanmadı): gerçek blur (`expo-blur`
+   bağımlılık onayı), Android'de gölge-tabanlı glow görünmüyor, zencefil
+   görseli yayında değil.
+
+### Sıradaki adım
+
+**1. Ürün sahibi ekranı telefonda görür** (Ana Sayfa · Keşif · Bahçe · Sohbet)
+ve yukarıdaki 1. maddeyi karara bağlar. Bu, "Görünür sonuç kuralı"nın bu turdaki
+kapanışıdır ve diğer her şeyden önce gelir.
+**2. Onay gelirse** mobile branch + commit + PR açılır.
+**3. Sonra** aşağıdaki "kalan 26 bitki görseli" işine geçilir — hero havuzu
+bugün 9 bitkiyle sınırlı.
 
 ## Sıradaki iş — kalan 26 bitki görseli (ürün sahibi kararı, 2026-09-02)
 
@@ -85,8 +192,13 @@ ekranın karakterini belirler.
 **Reçeteye eklenecek yeni kural (ürün sahibi):** mor-altın ışık · yumuşak odak ·
 özne üst-orta bölgede.
 
-**Sıra kararı:** bu iş Keşif · Bahçe · Sohbet tab'larından ÖNCE yapılır — o
-tab'lar tasarlanırken elde gerçek görsel dili olsun, tahmin değil.
+**Sıra kararı:** ~~bu iş Keşif · Bahçe · Sohbet tab'larından ÖNCE yapılır~~ →
+**2026-09-18'de değişti:** ürün sahibi dört ekranı kesintisiz giydirmeyi istedi,
+üç tab görsel dile bağlandı (yukarıdaki blok). Kalan 26 görsel yine sıradaki iş
+ama artık tab'ları beklettiği için değil, hero havuzunu genişlettiği için —
+bugün hero 9 bitki arasında dönüyor. Reçete kuralı (mor-altın ışık · yumuşak
+odak · özne üst-orta bölgede) yeni scrim'le de uyumlu: scrim üstü şeffaf
+bıraktığı için özne üst-orta bölgede net kalır.
 
 Not: A0 asset üretimi 2026-09-01'de durdurulmuştu; bu karar onu hero'ya bağlı
 ve sınırlı bir kapsamla yeniden açar (26 görsel + zencefil açık kalemi).

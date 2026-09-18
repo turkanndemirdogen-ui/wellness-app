@@ -7,10 +7,19 @@
 - `02_COLOR_AND_GRADIENT_TOKENS.md`
 
 **Proje:** Wellness Mobile App  
-**Sürüm:** 1.0  
-**Tarih:** 2026-07-20  
+**Sürüm:** 1.1  
+**Tarih:** 2026-07-20 · font ailesi revizyonu 2026-09-18  
 **Hedef ortam:** React Native + Expo + TypeScript  
 **Durum:** V1 için kilitli
+
+> **FONT AİLESİ REVİZYONU (2026-09-18, 15 §16.2):** bu belgenin `Fraunces` +
+> `Inter` ikilisi **artık kullanılmıyor**. Aktif tablo:
+> **display = Cormorant Garamond 600 · body/okuma = Spectral 400 · ui = Spectral
+> 500 · bilimsel ad = Cormorant Garamond 400 italic · söz = Caveat 500 (yalnız
+> günün sözü)**. Ara kararlar (Fraunces+Lora+Playfair → Cinzel+Jost) tarihseldir.
+> §3, §4, §9.2, §21.1, §26 ve §27 aşağıda buna göre güncellendi; belgenin geri
+> kalan KURALLARI (ölçek, hiyerarşi, Türkçe locale, Dynamic Type, yasaklar)
+> aynen geçerlidir ve otorite 15 §16.2'dir.
 
 ---
 
@@ -64,10 +73,18 @@ olmamalıdır.
 
 ### 2.2 Temel kombinasyon
 
+> **superseded by 15 §16.2 (2026-09-18):** aşağıdaki ikili tarihseldir. Aktif
+> kombinasyon **Display serif `Cormorant Garamond` + okuma serifi `Spectral`**
+> (+ yalnız günün sözünde `Caveat`). Gövde artık sans değil serifti: iki aile
+> aynı yazı geleneğinden geldiği için ekran ikiye bölünmüyor. Aşağıdaki
+> gerekçe maddelerinden **Türkçe/Latin Extended kapsamı**, **Expo/Google Fonts
+> uygulanabilirliği** ve **Android render performansı** koşulları yeni aileler
+> için de arandı ve sağlandı (TTF cmap testi).
+
 V1 için iki ana aile kullanılacaktır:
 
-1. **Display / Editorial Serif:** `Fraunces`
-2. **Body / UI Sans:** `Inter`
+1. ~~**Display / Editorial Serif:** `Fraunces`~~ → **`Cormorant Garamond` 600**
+2. ~~**Body / UI Sans:** `Inter`~~ → **`Spectral` 400/500**
 
 Bu kombinasyonun gerekçesi:
 
@@ -96,60 +113,67 @@ V1’de:
 
 ### 3.1 Display / Editorial
 
-**Font family:** `Fraunces`
+**Font family:** `Cormorant Garamond` *(2026-09-18; önce `Fraunces`, sonra `Cinzel`)*
 
-Kullanılacak weight’ler:
+Kullanılacak kesimler:
 
-- 400 — Regular
-- 500 — Medium
-- 600 — SemiBold
+- 400 — Regular *(ceremonial variant)*
+- 400 — Regular Italic *(bilimsel ad; bkz. §9.2)*
+- 600 — SemiBold *(display: hero adı, ekran ve bölüm başlıkları)*
 
 Kullanılmayacak:
 
-- 100–300 ultra light
-- 700–900 heavy
-- aşırı italik hero metinleri
+- 300 Light ve 700 Bold
+- **20px altı her kullanım** — Cormorant'ın x-yüksekliği küçüktür, küçük boyda
+  oranlarını kaybeder. 16px'lik `heading.s` bu yüzden UI ailesine düşer.
+- buton, form, çip, kart altyazısı
+- iki satırı aşan başlıklar
 - çok uzun body metinleri
+
+Harf aralığı: `letterSpacing 0.01em` (yalnız display ailesinde). Cinzel'in
+inscriptional 0.03em açılması Cormorant'ı cılız gösteriyordu.
 
 Önerilen Expo paketleri:
 
 ```bash
 npx expo install expo-font expo-splash-screen
-npx expo install @expo-google-fonts/fraunces @expo-google-fonts/inter
+npx expo install @expo-google-fonts/cormorant-garamond @expo-google-fonts/spectral @expo-google-fonts/caveat
 ```
 
 Önerilen import:
 
 ```ts
 import {
-  Fraunces_400Regular,
-  Fraunces_500Medium,
-  Fraunces_600SemiBold,
-  Fraunces_400Regular_Italic,
-} from '@expo-google-fonts/fraunces'
+  CormorantGaramond_400Regular,
+  CormorantGaramond_400Regular_Italic,
+  CormorantGaramond_600SemiBold,
+} from '@expo-google-fonts/cormorant-garamond'
 ```
 
 ### 3.2 Body / UI
 
-**Font family:** `Inter`
+**Font family:** `Spectral` *(2026-09-18; önce `Inter`, sonra `Jost`)*
 
-Kullanılacak weight’ler:
+Spectral ekran için çizilmiş, geniş x-yükseklikli bir OKUMA SERİFİDİR: gövde
+metni display serifiyle aynı aileden gelir, ekran iki yazı diline bölünmez.
 
-- 400 — Regular
-- 500 — Medium
-- 600 — SemiBold
-- 700 — Bold, yalnızca sınırlı durumlarda
+Kullanılacak kesimler:
+
+- 400 — Regular *(gövde, okuma, caption; minimum 15px, `lineHeight 1.7`)*
+- 500 — Medium *(ui: tab bar, buton, çip, form etiketi)*
 
 Önerilen import:
 
 ```ts
-import {
-  Inter_400Regular,
-  Inter_500Medium,
-  Inter_600SemiBold,
-  Inter_700Bold,
-} from '@expo-google-fonts/inter'
+import { Spectral_400Regular, Spectral_500Medium } from '@expo-google-fonts/spectral'
 ```
+
+### 3.2b Söz (quote)
+
+**Font family:** `Caveat` — kesim 500 Medium.
+
+**YALNIZ günün sözünde** kullanılır: maksimum 32 kelime ve 2 satır. Kritik
+metinde (buton, form, uyarı, uzun okuma) asla kullanılmaz (15 §5/§10).
 
 ### 3.3 Italic kullanım
 
@@ -177,19 +201,22 @@ kullanılmaz.
 
 ## 4. Font family tokenları
 
+Uygulanan hâli (`src/design-system/theme/typography.ts` — tek eşleme noktası):
+
 ```ts
 export const fontFamilies = {
-  display: 'Fraunces_500Medium',
-  displayRegular: 'Fraunces_400Regular',
-  displaySemibold: 'Fraunces_600SemiBold',
-  displayItalic: 'Fraunces_400Regular_Italic',
-
-  body: 'Inter_400Regular',
-  bodyMedium: 'Inter_500Medium',
-  bodySemibold: 'Inter_600SemiBold',
-  bodyBold: 'Inter_700Bold',
+  display: 'CormorantGaramond_600SemiBold',
+  displayRegular: 'CormorantGaramond_400Regular',
+  body: 'Spectral_400Regular',
+  ui: 'Spectral_500Medium',
+  sci: 'CormorantGaramond_400Regular_Italic',
+  quote: 'Caveat_500Medium',
 } as const
 ```
+
+Rol başına 1-2 kesim; toplam **6 asset** (§22'nin "maksimum 8" sınırının
+altında). Ham kesim adı bileşene yazılmaz — bileşenler `AppText` variant'ını
+kullanır.
 
 Fallback yaklaşımı:
 
@@ -197,11 +224,11 @@ Fallback yaklaşımı:
 export const fontFallbacks = {
   ios: {
     display: 'Georgia',
-    body: 'System',
+    body: 'Georgia',
   },
   android: {
     display: 'serif',
-    body: 'sans-serif',
+    body: 'serif',
   },
 } as const
 ```
@@ -211,6 +238,17 @@ Fallback yalnızca font yükleme hatasında geçici olarak kullanılmalıdır.
 ---
 
 ## 5. Typography scale
+
+> **superseded (2026-09-18):** aşağıdaki tablonun **Font sütunu** geçersizdir
+> (Fraunces/Inter → Cormorant Garamond/Spectral, 15 §16.2). **Sayısal rampanın**
+> uygulanan hâli de burada değil `mobile/src/design-system/tokens/tokens.json`
+> içindedir (`typography` + `typeVariant`) — tek kaynak odur ve `npm run tokens`
+> ile üretilir. Bu tablo tarihsel referanstır; ölçek DİSİPLİNİ (4pt taban,
+> §5.1 minimumlar) geçerlidir.
+>
+> İki bilinçli sapma: display ailesi **20px altında kullanılamaz** (Cormorant'ın
+> küçük x-yüksekliği) ve bilimsel ad **16px**'tir (§9.2 optik telafi) — yani
+> §5.1'in "scientific name minimum 13" satırı fiilen 16'ya çekilmiştir.
 
 V1, 4pt tabanlı ve erişilebilirlik uyumlu bir ölçek kullanır.
 
@@ -249,6 +287,13 @@ Kritik bilgi 12’den küçük gösterilemez.
 ---
 
 ## 6. Semantic typography tokens
+
+> **superseded (2026-09-18):** aşağıdaki blok tarihseldir; `fontFamilies.bodyMedium`
+> ve `.bodySemibold` gibi anahtarlar uygulanan haritada YOK (§4'e bakın).
+> Uygulanan semantic katman `theme/typography.ts` içindeki **AppText variant**
+> sistemidir: `displayHero · screenTitle · sectionTitle · plantName · ceremonial ·
+> readingLead · reading · scientificName · quote · uiBody · uiLabel · uiCaption ·
+> uiButton`. Variant başına aile, boyut ve Dynamic Type üst sınırı oradan gelir.
 
 ```ts
 export const typography = {
@@ -453,13 +498,14 @@ ASTERACEAE
 
 Yaygın ad:
 
-- Fraunces Medium
-- 20–30pt bağlama göre
+- Cormorant Garamond SemiBold (600)
+- 20–32pt bağlama göre
 
 Bilimsel ad:
 
-- Fraunces Regular Italic veya Inter Regular Italic
-- 13–16pt
+- **Cormorant Garamond 400 Regular Italic**
+- 16pt *(2026-09-18: 15 → 16, Cormorant italiğinin küçük x-yüksekliği için
+  optik telafi; satır yüksekliği 24)*
 - `text.scientific`
 - İlk harf genus için büyük
 - species epithet küçük
@@ -467,7 +513,7 @@ Bilimsel ad:
 
 Familya:
 
-- Inter SemiBold
+- Spectral Medium (500)
 - 11–12pt
 - overline
 - uppercase
@@ -832,14 +878,12 @@ Reduce Transparency durumunda:
 
 ```ts
 const [fontsLoaded, fontError] = useFonts({
-  Fraunces_400Regular,
-  Fraunces_500Medium,
-  Fraunces_600SemiBold,
-  Fraunces_400Regular_Italic,
-  Inter_400Regular,
-  Inter_500Medium,
-  Inter_600SemiBold,
-  Inter_700Bold,
+  CormorantGaramond_400Regular,
+  CormorantGaramond_600SemiBold,
+  CormorantGaramond_400Regular_Italic,
+  Spectral_400Regular,
+  Spectral_500Medium,
+  Caveat_500Medium,
 })
 ```
 
@@ -970,14 +1014,20 @@ Her ekran için:
 
 Claude Code:
 
-1. `Fraunces` ve `Inter` dışında yeni font eklememelidir.
+1. `Cormorant Garamond`, `Spectral` ve `Caveat` dışında yeni font
+   eklememelidir *(15 §16.2)*.
 2. Tüm tipografi değerlerini merkezi tokenlardan almalıdır.
 3. Inline `fontSize`, `lineHeight`, `fontFamily` kullanımını minimize etmelidir.
 4. Bilimsel adlar için `scientificName` variantı oluşturmalıdır.
 5. Türkçe locale-aware case dönüşümü kullanmalıdır.
-6. Font loading tamamlanmadan UI’ı görünür yapmamalıdır.
+6. Font loading tamamlanmadan UI’ı görünür yapmamalıdır; yüklenen her kesimin
+   Türkçe kapsamını TTF cmap'inden doğrulamalıdır
+   (`__tests__/turkish-font-characters.test.ts`).
 7. Dynamic Type desteğini bozacak sabit yükseklik kullanmamalıdır.
-8. Serif fontu form, navigation, chip ve uzun body metinde kullanmamalıdır.
+8. **Display** serifini (Cormorant Garamond) form, navigation, chip, buton ve
+   uzun body metinde kullanmamalıdır; bu yüzeyler `ui` rolündedir (Spectral 500).
+   *(Gövde metni de bir serif olduğundan kural artık "serif" değil "display
+   ailesi" üzerinden okunur.)*
 9. Glow veya gradient text üretmemelidir.
 10. Yeni typography variantı eklemeden önce bu belgeyi güncellemelidir.
 
@@ -985,13 +1035,15 @@ Claude Code:
 
 ## 27. Kilitlenen karar
 
-V1 tipografi sistemi:
+V1 tipografi sistemi *(font aileleri 2026-09-18'de revize edildi — 15 §16.2)*:
 
-- **Fraunces** — display/editorial
-- **Inter** — body/UI
-- Bilimsel adlarda kontrollü italic
-- Türkçe locale desteği
+- **Cormorant Garamond 600** — display/editorial *(≥20px, ≤2 satır, 0.01em)*
+- **Spectral 400/500** — body/okuma ve UI
+- **Cormorant Garamond 400 Italic** — bilimsel ad *(hiçbir varyantta gizlenmez)*
+- **Caveat 500** — yalnız günün sözü *(≤32 kelime, ≤2 satır)*
+- Türkçe locale desteği *(TTF cmap kapsamı testle bağlı)*
 - Dynamic Type uyumu
 - Merkezi variant sistemi
 
-olarak kilitlenmiştir.
+olarak kilitlenmiştir. Çıkarılanlar: `Fraunces`, `Inter`, `Lora`,
+`Playfair Display`, `Cinzel`, `Jost`.

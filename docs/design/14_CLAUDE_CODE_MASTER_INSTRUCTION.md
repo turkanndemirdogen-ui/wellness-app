@@ -56,7 +56,7 @@ It must feel like:
 2. Preserve existing validated Home B1–B6 behavior.
 3. Create tokens and primitives before screen refactors.
 4. Do not hard-code colors, typography, radii, shadows or glyphs in screens.
-5. ~~Use Fraunces + Inter only.~~ Superseded by 15 §5: use the locked font roles — Fraunces (display), Lora (long-form reading), Caveat (short quotes only, max 32 words / 2 lines), Playfair Display (rare ceremonial), System sans (UI controls, metadata, forms, navigation). Inter may remain for code compatibility but is not the canonical body font.
+5. ~~Use Fraunces + Inter only.~~ Superseded by **15 §16.2** (2026-09-18): use the locked font roles — **Cormorant Garamond 600** (display: hero name, screen/section titles; **≥20px only**, max 2 lines, letterSpacing 0.01em), **Spectral 400** (body / long-form reading; min 15px, lineHeight 1.7), **Spectral 500** (UI controls, metadata, forms, navigation, chips), **Cormorant Garamond 400 italic** (scientific names; never hidden in any card variant), **Caveat 500** (the daily quote only — max 32 words / 2 lines). Fraunces, Inter, Lora, Playfair Display, Cinzel and Jost are all out. Verify Turkish coverage from the TTF cmap, not by assumption.
 6. Use custom SVG astrology glyphs.
 7. Plant cards show common and scientific names.
 8. Botanical visuals must not be recolored into a universal brand palette.

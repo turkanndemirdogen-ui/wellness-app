@@ -538,6 +538,11 @@ export const darkShadows = {
 
 Glow, uygulamanın kimliğinde vardır fakat ana elevation yöntemi değildir.
 
+> **Renk ailesi notu — 15 §16.1/4 (2026-09-18):** bu belgedeki cam, gölge ve
+> glow renkleri artık krem/adaçayı ailesine indirgenmez; **mor-gece ve altın
+> ailesini de** içerebilir. 15 §4'ün HEX kilidi sürer: yeni renk icat edilmez,
+> mevcut ailelerden türetilir ve türetme `material-tokens` testinde bağlanır.
+
 ### 10.1 Glow taxonomy
 
 1. `ambient`
@@ -577,6 +582,12 @@ export const glows = {
 ```
 
 ### 10.3 Glow rules
+
+> **superseded by 15 §16.1/2 (2026-09-18):** ilk madde gevşetildi. Glow artık
+> **hero'da ve ceremonial/celestial bölümlerde AMBIENT IŞIK olarak da**
+> kullanılabilir — selected/active durumuna bağlı değildir. Aşağıdaki diğer dört
+> madde (metnin arkasında değil, neon değil, düşük opaklık, **viewport başına en
+> fazla 2 kaynak**) ve 10.4'ün yasak listesi **aynen geçerlidir.**
 
 Glow:
 

@@ -32,7 +32,8 @@
 ## 3 · Google Fonts (tipografi)
 
 - **Prova display adayları:** Fraunces · Playfair Display · Caveat · Lora — hepsi **SIL Open Font License (OFL)**; prova sayfasında `<link>` (CDN) ile yüklendi, repoya font dosyası girmedi (kullanıcı onaylı tek CDN istisnası).
-- **Kanonik tipografi (03 + Phase 1):** Fraunces (display) · Lora (reading) · Caveat (quote) · Playfair Display (ceremonial) · system sans (ui); `Inter` mevcut kod uyumluluğu için legacy.
+- **Kanonik tipografi (15 §16.2, 2026-09-18):** Cormorant Garamond (display + ceremonial + bilimsel ad italik) · Spectral (gövde/okuma + ui) · Caveat (yalnız günün sözü) — üçü de **SIL Open Font License 1.1**, `@expo-google-fonts/*` paketleriyle gömülü. Kesim listesi ve telif satırları `mobile/THIRD_PARTY_NOTICES.md` içinde.
+  - *Tarihsel:* Fraunces · Lora · Playfair Display (→ 2026-09-02) ve Cinzel · Jost (→ 2026-09-18) kaldırıldı; `Inter` hiç gömülmedi. Hepsi OFL'di, lisans borcu bırakmadan çıktılar.
 - **Yükümlülük (03 §21.3):** Fontlar Expo varlığı olarak paketlenirken OFL lisans metinleri `THIRD_PARTY_NOTICES.md` içinde tutulur; font dosyaları kullanıcıya ayrıca dağıtılmaz; kullanılmayan weight bundle'a girmez.
 
 ## 4 · AI model ve araç lisansları

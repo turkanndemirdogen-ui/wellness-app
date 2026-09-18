@@ -1,9 +1,13 @@
 # 15 — PRODUCT LOCKS & VISUAL OVERRIDES
 
 **Belge durumu:** HIGHEST-PRIORITY CANONICAL OVERRIDE  
-**Sürüm:** 1.0  
-**Tarih:** 2026-07-21  
+**Sürüm:** 1.1  
+**Tarih:** 2026-07-21 · son revizyon 2026-09-18  
 **Hedef:** React Native + Expo + TypeScript
+
+> **Okuma sırası (2026-09-18):** gövde (§1–§16) → EK-A…EK-D → **§16 GÖRSEL
+> ESNETME**. En sondaki blok en yenisidir ve çakışmada kazanır. Gövdedeki ve
+> eklerdeki çelişen maddeler `superseded by §16` diye işaretlendi.
 
 ## 1. Öncelik kuralı
 
@@ -55,6 +59,11 @@ Koyuluk yalnızca:
 - image-backed teaser
 
 içinde kullanılabilir.
+
+> **superseded by §16 (2026-09-18):** yukarıdaki liste GENİŞLETİLDİ. Koyu /
+> atmosferik yüzey artık hero'da ve görsel ağırlıklı bölümlerde de
+> kullanılabilir. Aşağıdaki cümle ise AYNEN geçerlidir ve §16'nın da
+> dokunmadığı sınırdır.
 
 Navigation, forms, journal editor, settings, legal, long-form text ve ana background koyulaştırılamaz.
 
@@ -112,6 +121,12 @@ export const visualPanels = {
 `visualPanels` tokenları ana screen background olarak kullanılamaz.
 
 ## 5. Tipografi kilidi
+
+> **superseded by §16 (2026-09-18):** aşağıdaki `fontRoles` tablosu tarihseldir
+> (önce EK-B, sonra §16.2 değiştirdi). Aktif tablo **§16.2**'dedir:
+> Cormorant Garamond 600 / Spectral 400-500 / Cormorant italic / Caveat.
+> Bu bölümün KURALLARI — Türkçe karakter zorunluluğu, `tr-TR` locale dönüşümü,
+> rol disiplini, Caveat'ın yalnız kısa sözde kullanımı — aynen geçerlidir.
 
 Font rolleri:
 
@@ -526,8 +541,11 @@ Claude Code:
 1. Ana tab sayısını 4 olarak korur.
 2. Mood/Cycle/Skin/Journal için tab oluşturmaz.
 3. Ana UI kromunu açık krem-pudra tutar.
-4. Koyu renkleri yalnız visual panel tokenlarından kullanır.
-5. Fraunces/Lora/Caveat/Playfair rollerini korur.
+4. ~~Koyu renkleri yalnız visual panel tokenlarından kullanır.~~ →
+   **superseded by §16.1/1**: hero ve görsel ağırlıklı bölümler de koyu
+   olabilir; `visualPanels` hâlâ screen background OLAMAZ.
+5. ~~Fraunces/Lora/Caveat/Playfair rollerini korur.~~ →
+   **superseded by §16.2**: Cormorant Garamond / Spectral / Caveat.
 6. Türkçe karakter desteğini test eder.
 7. Her ekran için açık HEX ve spacing spec kullanır.
 8. Toksik bitkileri envanter ve öneri zincirinden dışlar.
@@ -537,14 +555,20 @@ Claude Code:
 12. Reduced Motion’da tüm ambient hareketleri durdurur.
 13. Bu belgeyi `00–14` üzerinde en yüksek öncelikli kaynak kabul eder.
 
-## 16. Kilitlenen karar
+## 16. Kilitlenen karar (2026-07-21)
+
+> **Kısmen superseded by §16 GÖRSEL ESNETME (2026-09-18).** İşaretli iki madde
+> değişti; geri kalan beşi aynen kilitlidir. (Numara çakışması bilinçlidir:
+> gövde bölümünün numarası korundu, yeni karar seti belgenin SONUNDA ayrı bir
+> blok olarak yaşıyor.)
 
 Tasarım sistemi:
 
 - 4 sabit tab
-- açık krem-pudra krom
-- koyuluk yalnız görsel panellerde
-- Fraunces/Lora/Caveat/Playfair rol sistemi
+- açık krem-pudra krom *(krom açık; ama koyuluk artık hero'da da yaşayabilir — §16.1/1)*
+- ~~koyuluk yalnız görsel panellerde~~ → **superseded by §16.1/1**
+- ~~Fraunces/Lora/Caveat/Playfair rol sistemi~~ → **superseded by §16.2**
+  (Cormorant Garamond / Spectral / Caveat)
 - kesin ekran tokenları
 - minimal ve durdurulabilir motion
 - toksik bitkiler için tam ürün dışlama
@@ -557,7 +581,12 @@ ile kilitlenmiştir.
 
 # EK-A — "BÜYÜLÜ" HERO YÖNÜ (2026-09-02, ürün sahibi kararı)
 
-**Durum:** Bu ek belgenin GÖVDESİNİ değiştirmez; §3-§7'nin Ana Sayfa hero
+**Durum (2026-09-18 notu):** EK-D bu eki geçersiz kılmıştı; **§16 GÖRSEL
+ESNETME EK-D'yi geçersiz kıldı** ve EK-A'nın beş maddesi (tam genişlik hero,
+yükseklik tabanı, zemin tonlaması, yarı saydam kart, koyu panel üstü metin
+renkleri) yeniden YÜRÜRLÜKTE. Yalnız scrim'in biçimi §16.3'ten okunur.
+
+Bu ek belgenin GÖVDESİNİ değiştirmez; §3-§7'nin Ana Sayfa hero
 katmanına uygulanışını genişletir ve genişlemenin sınırını çizer. Ürün sahibi
 "Büyülü" (C) yönünü onayladı: hero düz/açık dil yerine dreamy-sinematik olacak.
 
@@ -622,7 +651,13 @@ Aşağıdakiler bu ekle **genişlemedi** ve genişletilemez:
 
 # EK-B — TİPOGRAFİ SİSTEMİ DEĞİŞİMİ (2026-09-02, ürün sahibi kararı)
 
-**Durum:** Bu ek §5'in **font ailesi tablosunu değiştirir**; §5'in kuralları
+**Durum:** ~~AKTİF~~ → **superseded by §16.2 (2026-09-18)**: B.1'in rol tablosu
+(Cinzel + Jost) yerini Cormorant Garamond + Spectral'e bıraktı ve B.5'in açık
+kalemi böylece kapandı. B.2 (Fraunces/Lora/Playfair çıkarıldı), B.3 (display
+≥20px alt sınırı) ve B.4 (Türkçe kapsam TTF cmap'ten doğrulanır) **aynen
+geçerlidir** — yalnız aileler değişti.
+
+Bu ek §5'in **font ailesi tablosunu değiştirir**; §5'in kuralları
 (Türkçe karakter zorunluluğu, `tr-TR` locale dönüşümü, rol disiplini, Caveat'ın
 yalnız kısa sözde kullanımı) aynen geçerlidir. Çelişki halinde bu ek uygulanır.
 
@@ -689,8 +724,15 @@ bir majüskül-alternatifiyle (ör. Cormorant, Spectral) değiştirilir.
 
 # EK-C — HERO SCRIM YÖNÜ: VİNYET + LİLA (2026-09-02, ürün sahibi kararı)
 
-**Durum:** EK-A'nın hero katmanını değiştirir; EK-A'nın sınırları (krom açık
-kalır, `visualPanels` screen background olamaz, AA eşiği geçerli) aynen durur.
+**Durum:** ~~AKTİF~~ → **superseded by §16.3 (2026-09-18)**. Vinyet + lila sis
++ adaptif bulut düzeni KALDIRILDI: koyuluk kenardan değil YUKARIDAN AŞAĞI gelir
+(dikey mor-gece scrim). C.3'ün görsel-başına piksel ölçüm hattı bu yüzden
+konusuz — uykuya alındı. C.4'ün "beyaz çip kullanılmaz" kuralı **korundu**
+(çip artık mor-gece yüzey + açık altın metin). C.5'in "kalıcı kapı" ilkesi de
+korundu; kapının kendisi `hero-scrim-contrast` oldu.
+
+EK-A'nın sınırları (krom açık kalır, `visualPanels` screen background olamaz,
+AA eşiği geçerli) aynen durur.
 
 ## C.1 Neden değişti
 
@@ -753,7 +795,14 @@ kırmızıya döner. Yeniden ölçüm: `npm run check:hero-contrast`.
 
 # EK-D — HERO KATMANSIZ; KOYU SCRIM MADDELERİ GEÇERSİZ (2026-09-02)
 
-**Durum:** Bu ek, **EK-A ve EK-C'deki koyu hero scrim maddelerini GEÇERSİZ
+**Durum:** ~~AKTİF~~ → **superseded by §16.3 (2026-09-18)**. D.1 (katmansız
+hero), D.2 (görselin altındaki krem şerit, üst ~%30, köşe yok) ve D.3 (şerit
+kontrastı) **GEÇERSİZ**: hero yeniden koyu scrimli, tam genişlik ve ekranın üst
+~%40'ı. D.5 (tek hareket paralaks) da genişledi: paralaksa ışık nefesi eklendi,
+bütçe yine 2 öğe. **D.4 YÜRÜRLÜKTE KALIR** — günün kartı havuzu görseli olan
+bitkilerle sınırlıdır ve güvenlik filtresi önce uygulanır.
+
+Bu ek, **EK-A ve EK-C'deki koyu hero scrim maddelerini GEÇERSİZ
 kılar.** §3'ün "koyuluk yalnız VisualPanel'de" kuralı hero için de eski hâline
 döner: hero görsel katmanı artık hiçbir koyu değer taşımaz.
 
@@ -804,3 +853,205 @@ kendiliğinden genişler.
 Hero'da kalan tek hareket **paralaks**tır (görsel scroll'dan yavaş kayar) —
 ışık ya da karartma katmanı değil, uzamsal ilişki. Ambient katman + hero = 2
 animasyonlu öğe (§9 sınırında). Reduced-motion'da ikisi de durur.
+
+---
+
+# §16 — GÖRSEL ESNETME (2026-09)
+
+**Durum:** HIGHEST-PRIORITY CANONICAL OVERRIDE · ürün sahibi kararı, 2026-09-18
+
+**Okuma notu:** Belge gövdesindeki `## 16. Kilitlenen karar (2026-07-21)` ayrı
+bir bölümdür ve numarası korunmuştur; bu blok ona ek değil, onun üstünde çalışan
+yeni karar setidir. Çakışmada **bu blok kazanır.** Gövdedeki ve eklerdeki
+çelişen maddeler bulundukları yerde `superseded by §16` diye işaretlendi —
+silinmediler; hangi kararın neyi değiştirdiği izlenebilir kalsın diye.
+
+> Gerekçe: kanon "görsel zenginlik"i kural kural kısıtlarken ürünün kendi
+> sinematik kimliğini de kısıtlar hâle gelmişti. Ürün sahibi kararı: esnetilecek
+> dört kalem aşağıdadır; geri kalan her kilit — özellikle güvenlik, erişim ve
+> navigasyon kilitleri — **aynen** durur.
+
+## 16.1 Esneyen dört kalem
+
+### 1. Koyuluk kilidi genişletildi (§3 · §4)
+
+Koyu/atmosferik yüzey artık **yalnız VisualPanel'de değil**, aynı zamanda
+**hero'da ve görsel ağırlıklı bölümlerde** de kullanılabilir.
+
+Değişmeyen sınır:
+
+- Navigasyon (tab bar, başlık çubuğu), **form alanları**, journal editörü,
+  settings, legal ve **uzun okuma yüzeyleri** AÇIK kalır.
+- AA kontrast eşiği (§10) koyu yüzeylerde de aynen geçerlidir ve **ölçülerek**
+  kanıtlanır, göz kararıyla değil.
+- `visualPanels` token'ları hâlâ screen background OLAMAZ (§4). Hero'nun
+  koyuluğu ayrı bir token grubunda (`material.heroAtmosphere`) yaşar ve yalnız
+  hero görsel katmanında tüketilir.
+
+### 2. Glow kısıtı gevşetildi (04 §10.3)
+
+Glow artık **yalnız selected/active durumlarda değil**, hero ve
+ceremonial/celestial bölümlerde **ambient ışık** olarak da kullanılabilir.
+
+Değişmeyen sınır: **viewport başına en fazla 2 glow kaynağı** (04 §10.3'ün
+sayısı) ve 04 §10.4'ün neon yasakları (her çipte glow, metin arkasında glow,
+buton metni glow'u, uzun okuma yüzeyinde glow) aynen durur.
+
+### 3. Tek-accent kuralı gevşetildi
+
+Ekran başına **bir ana accent + bir vurgu rengi** kullanılabilir; vurgu rengi
+**altın**dır (§4 `celestial.gold` ailesi).
+
+Ana accent hâlâ ekran sözleşmesinden gelir (§6 `accentHex`) ve ekran kendi
+accent'ini icat etmez. Altın onun YERİNE geçmez: hairline, çip kenarı, ışık
+huzmesi gibi ince katmanlarda yaşar.
+
+### 4. 04'ün materyal değerleri krem/adaçayı ailesine indirgenmez
+
+`04_SURFACE_GLASS_GLOW_SYSTEM.md`'in cam, gölge ve glow renkleri artık
+**mor-gece ve altın ailesini de** içerebilir. 15 §4'ün HEX kilidi sürüyor:
+yeni renk icat edilmez, mevcut ailelerden (`celestial.violet`, `celestial.gold`,
+`visualPanels`) türetilir ve türetme test edilir (`material-tokens`).
+
+## 16.2 Font sistemi (BÖLÜM 2)
+
+EK-B'nin rol tablosu **superseded**. Yeni tablo:
+
+| Rol | Aile / kesim | Kural |
+|---|---|---|
+| `display` | **Cormorant Garamond 600** | YALNIZCA ≥20px, en fazla 2 satır, `letterSpacing 0.01em`. Hero bitki adı, ekran ve bölüm başlıkları. Buton, form, çip, kart altyazısı ve uzun metinde **KESİNLİKLE** kullanılmaz. |
+| `body` / okuma | **Spectral 400** | Minimum 15px, `lineHeight 1.7`. Editoryal paragraf, bitki cümlesi, gövde metni. |
+| `ui` | **Spectral 500** | Tab bar, buton, çip, form etiketi. |
+| `sci` | **Cormorant Garamond 400 italic** | Bilimsel ad. Hiçbir kart varyantında gizlenmez (07 §6 kilidi sürüyor). |
+| `quote` | **Caveat 500** | **YALNIZ günün sözü.** Maksimum 32 kelime, 2 satır; kritik metinde asla. |
+
+**Çıkarılanlar:** `Fraunces`, `Lora`, `Playfair Display` — ve EK-B'nin getirdiği
+`Cinzel`, `Jost`. Beşi de token haritasında, `Text role` alias'ında ve
+bağımlılıklarda YOK (`typography-role-mapping` testi bunu bağlar).
+
+**EK-B B.5'in açık kalemi kapandı.** Cinzel majüskül bir yazıt ailesiydi:
+küçük harfleri gerçek minüskül değil small-caps'ti, her ad ekranda büyük harf
+ritmiyle okunuyordu. Cormorant Garamond aynı seremonik tınıyı **gerçek
+minüskülle** verir. Spectral ekran için çizilmiş, geniş x-yükseklikli bir okuma
+serifidir ve display serifiyle aynı aileden gelir — ekran iki aileye bölünmez.
+
+**Ayarlar:**
+
+- `displayLetterSpacingEm` 0.03 → **0.01**. Cinzel'in inscriptional açılması
+  Cormorant'ı cılız gösteriyordu.
+- `displayMinSize` **20px korundu**: Cormorant'ın x-yüksekliği küçüktür.
+  16px'lik `heading.s` bu yüzden hâlâ `ui` ailesine düşer (bilinçli sapma).
+- `scientificName` 15 → **16px** (satır yüksekliği 22 → 24): Cormorant italiğinin
+  x-yüksekliği Jost'unkinden belirgin küçük — optik telafi.
+
+**Türkçe karakter testi ZORUNLU.** Yüklenen altı kesimin (Cormorant Garamond
+400 / 600 / 400-italic, Spectral 400 / 500, Caveat 500) TTF cmap tabloları
+okundu: `ğ ü ş ı ö ç İ Ğ Ü Ş Ö Ç` **tam** kapsanıyor, `Â â Î î Û û` da mevcut.
+Kabul kriteri sözcükleri ("Öksürük Otu Çiçeği", "Şeytan Pençesi") harf harf
+doğrulandı. Kapı: `__tests__/turkish-font-characters.test.ts` — font paketi
+sürümü değişip kapsam daralırsa kırmızıya döner.
+
+## 16.3 Dört ekranın giydirilmesi (BÖLÜM 3)
+
+Seçilen yön: **"Büyülü"**. Dört ana tab (Ana Sayfa · Keşif · Bahçe · Sohbet)
+aynı görsel dili konuşur.
+
+### Hero (Ana Sayfa)
+
+**EK-D GEÇERSİZ.** Hero yeniden koyu/atmosferik bir görsel panelidir.
+
+- Tam genişlik, **kenar boşluğu sıfır**, ekranın **üst ~%40'ı**
+  (`max(280, ekran yüksekliği × 0.40)` — §7'nin `heroHeight` değeri TABAN'dır).
+  Köşe yuvarlaması **yalnız altta**; üst kenar ekranla birleşir ve görsel durum
+  çubuğunun altından geçer.
+- **Cam plaka YOK.** Görselin üstünde **aşağı doğru koyulaşan mor-gece scrim**;
+  bitki adı doğrudan scrim üzerinde **büyük beyaz Cormorant**, altında
+  **italik bilimsel ad açık lila**.
+- Scrim **iki parçadır** ve bu bir uygulama ayrıntısı değil, kontrast
+  garantisidir. (a) **Atmosfer:** tüm panelde şeffaftan orta koyuya
+  (`scrimMid` 0.52 — görseli boğmaz, bitki görünür kalır). (b) **Metin bandı:**
+  aynı scrim'in koyu ucu (0.88 → 0.94), panelin yüzde kaçında olduğuna DEĞİL
+  doğrudan **ad bloğuna** bağlı; üstünde 48pt'lik bir geçiş şeridiyle atmosfere
+  erir. Bant bir yüzey değildir — kenarı, blur'u, ayrı zemini yok.
+- Hero'nun **üst köşesinden inen yumuşak radyal altın ışık**; nefes alan ambient
+  katmanla birleşir (zemindeki `AmbientBackground` ışık yıkamasının hero içindeki
+  devamıdır, aynı 8-16 sn bandında solup derinleşir).
+- **Tarih + ay çipi hero'nun içinde, üst köşelerde.** Ay çipi altın vurgulu
+  (aynı altının güçlü hairline'ı). Beyaz çip kullanılmaz.
+
+**Kontrast — ölçüm değil token.** Metin bandı katman sırasının EN ÜSTÜDÜR (görsel
+→ atmosfer → lila sis → altın ışık → **bant** → yazı) ve ada bağlıdır. Yani
+yazının altındaki opaklık; **ekran yüksekliğinden, Dynamic Type ölçeğinden, adın
+bir mi iki satır mı olduğundan ve alttaki görselden bağımsız** olarak her zaman
+0.88'dir. En kötü hâl (bandın altındaki her şey bembeyaz) bileşiklenerek
+doğrulanır — bitki adı **11.4:1**, bilimsel ad **7.3:1**, çip metni **7.3:1**.
+Kapı: `__tests__/hero-scrim-contrast.test.ts`.
+
+> **Neden bandın ada bağlı olduğu bir KURAL:** yüzdeye bağlı tek parça bir scrim
+> bunu garanti etmiyordu. 280pt'lik kısa bir hero'da iki satırlık bir ad, koyu
+> ucun üstüne — opaklığın ~0.58 olduğu bölgeye — çıkıyor ve beyaz yazı orada
+> 3:1 civarına düşüyordu. Yerleşim değişirse bant da onunla birlikte taşınır;
+> test yüzde tabanlı bir hesabın geri gelmesini de yakalar.
+
+Bu yüzden **EK-C'nin görsel-başına piksel ölçümü + adaptif bulut hattı
+gereksizdir**: `scripts/measure-hero-contrast.py`,
+`__tests__/hero-text-contrast.test.ts` ve `material.heroTextSafety` uykuda kalır.
+`material.heroStrip` ve `__tests__/hero-strip-contrast.test.ts` de uykuya alındı
+(krem şerit artık çizilmiyor). Hiçbiri silinmedi.
+
+### Zemin, kartlar ve ortak dil
+
+- **Zemin:** düz krem yerine hafif **lila-krem dikey gradient** + **%2-3 doku**
+  (`material.ambientTint` + `material.texture.background`). Bu bir TONLAMA'dır,
+  koyulaşma değil — krom açık kalır (§3).
+- **Kartlar:** hafif şeffaf beyaz (`glass.mist` tint'i) + **ince altın hairline**
+  (`borderTone.gold`). Söz kartında **parşömen dokusu belirgin**:
+  `texture.parchment` 0.05 → **0.08**.
+- **Keşif / Bahçe / Sohbet aynı görsel dilde.** Üçü de `ScreenShell` + kendi
+  ekran sözleşmesi (§7) + `AmbientBackground` kullanır. Keşif'in eski
+  `useWidthClass` marjları (20/24/32) kanonla çelişiyordu; ekran spec'e taşındı
+  ve bitki kartları `PlantCard` ızgarasına geçti.
+- **Boş ekranlar da bu dilde:** Bahçe ve Sohbet'in boş durumu artık kabuğun ve
+  zemin tonlamasının ÜSTÜNDE yaşar (`transparent` durum iskeleti);
+  **"yakında" etiketi kalır** — ekran boş olduğunu dürüstçe söyler.
+- **Eksik asset placeholder ile geçilir, ekranı bekletmez** (kök CLAUDE.md
+  "Görünür sonuç kuralı"). EK-D §D.4'ün günün-kartı havuzu kararı (havuz görseli
+  olan bitkilerle sınırlı, güvenlik filtresi önce uygulanır) **yürürlükte kalır**
+  ve görseller üretildikçe havuz kendiliğinden genişler.
+
+## 16.4 DOKUNULMAZ — bu blokla genişlemedi, genişletilemez
+
+- **Güvenlik notice'ları** (§11 UI etiketi, `components/notices.tsx`)
+- **T0 toksik bitki dışlaması** (§11) — envanter, öneri, ritüel, collectible,
+  CTA, affiliate: hepsi kapalı
+- **Tıbbi iddia / doz yasağı** (§12)
+- **Astrolojide kesin öngörü yasağı** (§13)
+- **4-tab yapısı** (§2) — beşinci tab yok
+- **Reduced-motion davranışı** (§9) — ambient hareketler tamamen durur
+- **Bilimsel ad görünürlüğü** (07 §6 · 12 §F) — hiçbir varyantta gizlenmez
+- **AA kontrast** (§10) — normal metin 4.5:1, büyük metin 3:1, hedef 44×44
+- **Ekran başına ≤2 animasyonlu öğe** (§9)
+
+Animasyon sayımı (kayıt): Ana Sayfa'da **2** öğe vardır — `AmbientBackground`
+(paralaks + tek çevresel tepki) ve hero paneli (paralaks + ışık nefesi). Öğe
+sayılan şey BİLEŞENDİR; tek bileşenin koordineli iki hareket özelliği taşıması
+bütçeyi ikiye katlamaz. Keşif'te 1 (ambient), Bahçe'de 1 (ambient, statik),
+Sohbet M0'da 0 hareket vardır.
+
+## 16.5 Uygulandığı yer
+
+`tokens.json` → `material.heroAtmosphere` (uyandı, yeniden tanımlandı) ·
+`material.heroChip` · `material.onPanel.gold` · `material.texture.parchment` ·
+`typography.displayLetterSpacingEm` · `typeVariant.scientificName` ·
+`material.glow.$description` · uykuya alınanlar: `material.heroStrip`,
+`material.heroTextSafety` ·
+`theme/typography.ts` (aile haritası) · `theme/semantic.ts`
+(`text.onPanelGold`, `action.highlight`, `heroAtmosphere`, `heroChip`) ·
+`app/_layout.tsx` (font yükleme) ·
+`domain-ui/daily-herb-hero.tsx` (katmanlar + çipler) ·
+`app/(tabs)/index.tsx` (%40 hero) · `app/(tabs)/kesif.tsx` (retrofit) ·
+`app/(tabs)/bahce.tsx` · `app/(tabs)/sohbet.tsx` ·
+`components/states/state-scaffold.tsx` (`transparent`) ·
+kapılar: `__tests__/hero-scrim-contrast.test.ts`,
+`__tests__/typography-role-mapping.test.ts`,
+`__tests__/turkish-font-characters.test.ts`.

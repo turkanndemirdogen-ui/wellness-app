@@ -22,7 +22,7 @@
 
 ## C. Tipografi
 
-- [ ] Fraunces/Inter sistemi doğru
+- [ ] Font rol sistemi doğru (15 §16.2: Cormorant Garamond display · Spectral gövde/ui · Cormorant italik bilimsel ad · Caveat yalnız günün sözü)
 - [ ] Scientific name italik
 - [ ] Türkçe karakterler doğru
 - [ ] Başlık max 2 satır

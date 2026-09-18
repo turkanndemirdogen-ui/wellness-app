@@ -22,7 +22,9 @@ Bu belge artık `docs/design/00–14` dosyalarının üzerinde en yüksek öncel
 - Mood, Cycle, Skin Care, Journal, Astrology, Rituals ve Plants alt ekran
 - Ana UI açık krem-pudra
 - Koyuluk yalnız görsel panellerde
-- Fraunces/Lora/Caveat/Playfair + System UI font rolleri
+- ~~Fraunces/Lora/Caveat/Playfair + System UI font rolleri~~ →
+  **superseded by 15 §16.2 (2026-09-18):** Cormorant Garamond (display + bilimsel
+  ad italik) · Spectral (gövde/okuma + ui) · Caveat (yalnız günün sözü)
 - WCAG AA ve minimum 44px touch target
 - Ekran başına 1–2 animasyonlu öğe, scale maksimum 1.02
 - Reduced Motion’da ambient animasyonlar tamamen durur

@@ -83,10 +83,17 @@ kimliğini de kısıtlar hâle gelmişti. Ürün sahibi dört kalemi esnetti ve 
 üç tab'ı aynı dile bağlattı. Kanon kaydı: **15 §16 GÖRSEL ESNETME** (belgenin
 sonunda; çelişen eski maddeler bulundukları yerde `superseded by §16` işaretli).
 
-**Depo durumu:** kanon + bu kayıt kök depoda `main`'e commit'lendi (docs
-commit'leri bu depoda doğrudan `main`'de yaşıyor — mevcut düzen). **Mobile
-uygulaması (`mobile/`, branch `master`) HENÜZ COMMIT EDİLMEDİ**; push ve merge
-ürün sahibi onayıyla.
+**Depo durumu (ikisi de LOKAL — push ve merge ürün sahibi onayıyla):**
+
+| Depo | Branch | Commit |
+|---|---|---|
+| Kök `wellness-app/` | `main` | `7a936f7` — kanon 15 §16 + 03/04/12/14/16 + ASSET-LICENSES + bu kayıt |
+| `mobile/` | `feature/gorsel-esnetme-16` | `fdf9170` — uygulama (24 dosya, +1013/−491) |
+
+Kanon commit'i `main`'e atıldı: docs commit'leri bu depoda hep doğrudan
+`main`'de yaşıyor (`85d81e5`, `4ec9545`, `4d4265b`, `b87347f` aynı desende).
+Mobile tarafı özellik implementasyonu olduğu için kendi feature branch'inde —
+bir özellik = bir branch = bir PR.
 
 **BÖLÜM 1 — esneyen dört kalem.** (1) Koyuluk artık yalnız VisualPanel'de değil,
 hero ve görsel ağırlıklı bölümlerde de kullanılabilir — navigasyon, tab bar, form
@@ -161,8 +168,9 @@ temiz (Keşif'in ham fontWeight/borderWidth istisnası kaldırıldı) · `npm te
    okunurluğu (küçük x-yüksekliği), Spectral'in gövde metninde tonu, scrim'in
    bitki görselini ne kadar örttüğü, altın ışığın gücü ve nefes hızı, ay çipinin
    altın vurgusu.
-2. **Mobile commit edilmedi.** `mobile/` deposu `master` üzerinde kirli; branch
-   + commit + PR ürün sahibi talimatı bekliyor.
+2. **PR açılmadı, push edilmedi.** Mobile `feature/gorsel-esnetme-16`
+   branch'inde commit'li ama `origin`'e gitmedi; kök `main` de `origin/main`'in
+   1 commit önünde. İkisi de ürün sahibi onayı bekliyor.
 3. **Keşif ızgarası ölçülmedi.** Bitki kartları 2 kolona (geniş ekranda 3)
    geçti; kart yüksekliği ve görsel en-boyu cihazda kontrol edilmeli.
 4. **Uyuyan hatlar.** EK-C piksel ölçüm hattı (`measure-hero-contrast.py`,
@@ -178,7 +186,8 @@ temiz (Keşif'in ham fontWeight/borderWidth istisnası kaldırıldı) · `npm te
 **1. Ürün sahibi ekranı telefonda görür** (Ana Sayfa · Keşif · Bahçe · Sohbet)
 ve yukarıdaki 1. maddeyi karara bağlar. Bu, "Görünür sonuç kuralı"nın bu turdaki
 kapanışıdır ve diğer her şeyden önce gelir.
-**2. Onay gelirse** mobile branch + commit + PR açılır.
+**2. Onay gelirse** `feature/gorsel-esnetme-16` push edilir ve PR açılır;
+kök `main` de push edilir.
 **3. Sonra** aşağıdaki "kalan 26 bitki görseli" işine geçilir — hero havuzu
 bugün 9 bitkiyle sınırlı.
 

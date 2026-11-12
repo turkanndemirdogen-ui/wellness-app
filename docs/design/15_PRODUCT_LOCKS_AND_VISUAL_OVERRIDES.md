@@ -1,13 +1,19 @@
 # 15 — PRODUCT LOCKS & VISUAL OVERRIDES
 
 **Belge durumu:** HIGHEST-PRIORITY CANONICAL OVERRIDE  
-**Sürüm:** 1.1  
-**Tarih:** 2026-07-21 · son revizyon 2026-09-18  
+**Sürüm:** 1.2  
+**Tarih:** 2026-07-21 · son revizyon 2026-11-12  
 **Hedef:** React Native + Expo + TypeScript
 
 > **Okuma sırası (2026-09-18):** gövde (§1–§16) → EK-A…EK-D → **§16 GÖRSEL
 > ESNETME**. En sondaki blok en yenisidir ve çakışmada kazanır. Gövdedeki ve
 > eklerdeki çelişen maddeler `superseded by §16` diye işaretlendi.
+
+> **REVİZYON 2026-11-12 — "IŞIK KÜRESİ" (ürün sahibi kararı):** §16.3'ün hero
+> bölümü **yeniden yazıldı**. Mor-gece scrim tarifi geçersizdir; yeni kural üç
+> maddedir — (1) fotoğrafın rengine hiçbir renk eklenmez, (2) hero'da karartma
+> kullanılmaz, (3) atmosfer arka plan katmanından gelir. Kapsam **yalnız Ana
+> Sayfa**; Keşif/Bahçe/Sohbet bu turda değişmedi (bkz. §16.3 kapsam uyarısı).
 
 ## 1. Öncelik kuralı
 
@@ -956,57 +962,147 @@ sürümü değişip kapsam daralırsa kırmızıya döner.
 Seçilen yön: **"Büyülü"**. Dört ana tab (Ana Sayfa · Keşif · Bahçe · Sohbet)
 aynı görsel dili konuşur.
 
-### Hero (Ana Sayfa)
+### Hero (Ana Sayfa) — "IŞIK KÜRESİ"
 
-**EK-D GEÇERSİZ.** Hero yeniden koyu/atmosferik bir görsel panelidir.
+> **REVİZYON 2026-11-12 (ürün sahibi kararı).** Aşağıdaki mor scrim tarifi
+> **GEÇERSİZ**; yerine bu bölüm geçer. Hero karartma denemesi (A nötr /
+> B bitkinin kendi gölgesi / C katmanlı derinlik) kapandı ve kazanan üçünden
+> biri **değil**, yeni bir yön oldu.
 
-- Tam genişlik, **kenar boşluğu sıfır**, ekranın **üst ~%40'ı**
-  (`max(280, ekran yüksekliği × 0.40)` — §7'nin `heroHeight` değeri TABAN'dır).
-  Köşe yuvarlaması **yalnız altta**; üst kenar ekranla birleşir ve görsel durum
-  çubuğunun altından geçer.
-- **Cam plaka YOK.** Görselin üstünde **aşağı doğru koyulaşan mor-gece scrim**;
-  bitki adı doğrudan scrim üzerinde **büyük beyaz Cormorant**, altında
-  **italik bilimsel ad açık lila**.
-- Scrim **iki parçadır** ve bu bir uygulama ayrıntısı değil, kontrast
-  garantisidir. (a) **Atmosfer:** tüm panelde şeffaftan orta koyuya
-  (`scrimMid` 0.52 — görseli boğmaz, bitki görünür kalır). (b) **Metin bandı:**
-  aynı scrim'in koyu ucu (0.88 → 0.94), panelin yüzde kaçında olduğuna DEĞİL
-  doğrudan **ad bloğuna** bağlı; üstünde 48pt'lik bir geçiş şeridiyle atmosfere
-  erir. Bant bir yüzey değildir — kenarı, blur'u, ayrı zemini yok.
-- Hero'nun **üst köşesinden inen yumuşak radyal altın ışık**; nefes alan ambient
-  katmanla birleşir (zemindeki `AmbientBackground` ışık yıkamasının hero içindeki
-  devamıdır, aynı 8-16 sn bandında solup derinleşir).
-- **Tarih + ay çipi hero'nun içinde, üst köşelerde.** Ay çipi altın vurgulu
-  (aynı altının güçlü hairline'ı). Beyaz çip kullanılmaz.
+**TEŞHİS (yönü belirleyen cümle):** ekranın düz görünmesinin sebebi hero
+**değildi, arka plandı**. Düz krem zemin atmosfer üretmiyordu. "Dreamy" his
+fotoğraftan değil, **fotoğrafın içinde durduğu ortamdan** gelir.
 
-**Kontrast — ölçüm değil token.** Metin bandı katman sırasının EN ÜSTÜDÜR (görsel
-→ atmosfer → lila sis → altın ışık → **bant** → yazı) ve ada bağlıdır. Yani
-yazının altındaki opaklık; **ekran yüksekliğinden, Dynamic Type ölçeğinden, adın
-bir mi iki satır mı olduğundan ve alttaki görselden bağımsız** olarak her zaman
-0.88'dir. En kötü hâl (bandın altındaki her şey bembeyaz) bileşiklenerek
-doğrulanır — bitki adı **11.4:1**, bilimsel ad **7.3:1**, çip metni **7.3:1**.
-Kapı: `__tests__/hero-scrim-contrast.test.ts`.
+#### Yeni kural (üç madde — bu bölümün çekirdeği)
 
-> **Neden bandın ada bağlı olduğu bir KURAL:** yüzdeye bağlı tek parça bir scrim
-> bunu garanti etmiyordu. 280pt'lik kısa bir hero'da iki satırlık bir ad, koyu
-> ucun üstüne — opaklığın ~0.58 olduğu bölgeye — çıkıyor ve beyaz yazı orada
-> 3:1 civarına düşüyordu. Yerleşim değişirse bant da onunla birlikte taşınır;
-> test yüzde tabanlı bir hesabın geri gelmesini de yakalar.
+1. **Fotoğrafın rengine hiçbir renk eklenmez.**
+2. **Hero'da karartma kullanılmaz.**
+3. **Atmosfer arka plan katmanından gelir.**
 
-Bu yüzden **EK-C'nin görsel-başına piksel ölçümü + adaptif bulut hattı
-gereksizdir**: `scripts/measure-hero-contrast.py`,
-`__tests__/hero-text-contrast.test.ts` ve `material.heroTextSafety` uykuda kalır.
-`material.heroStrip` ve `__tests__/hero-strip-contrast.test.ts` de uykuya alındı
-(krem şerit artık çizilmiyor). Hiçbiri silinmedi.
+#### Atmosfer katmanı (en önemli parça)
+
+Düz krem zemin kalktı. Yerine **beş duraklı dikey renk geçişi**:
+`#E3D9EB` 0% → `#DCE5EE` 26% → `#EFE2E4` 52% → `#FAEDE2` 76% → `#FDFAF7` 100%
+(`material.homeAtmosphere`). Üstüne iki şey biner:
+
+- **Işık halesi:** hero küresinin arkasında ~**460px** çapında yumuşak radyal
+  ışık — beyazdan lilaya, **kenarda tamamen şeffaf**. Token'ı atmosfer
+  grubunda yaşar, çizimi küreye bağlıdır (merkezi küreyle birlikte kayar).
+- **Parıltı tanecikleri:** ekrana dağılmış **7 adet** (6-8 bandı) 3-6px beyaz
+  daire, etrafında yumuşak ışık gölgesi. **Dekoratif ve a11y ağacından gizli**;
+  **hareketsiz** — animasyonlu olsalardı ekran başına 2 animasyonlu öğe bütçesi
+  (§9) aşılırdı.
+
+Bu bir **tonlama değil ekranın kendi ortamıdır**, ama **koyulaşma da değildir**:
+en koyu durak bile açık bir lilâdır, **krom (tab bar, üst krom) açık kalır** (§3).
+
+#### Hero: ışık küresi
+
+Tam genişlik fotoğraf paneli **gitti**. Yerine (`material.heroOrb`):
+
+- Ortada **236px** çapında daire: içinde bitki fotoğrafı (cover), **2px beyaz
+  kenarlık**, içeride **üstten beyaz bir cam parlaklığı** (üst kenarda toplanır,
+  %55'ten önce biter — fotoğrafın gövdesini yıkamaz).
+- Çevresinde **iki eşmerkezli ışık halkası**: **272px** ve **310px**, 1px beyaz,
+  **dıştaki daha soluk**.
+- **272px olanın dışına** yumuşak **altın-beyaz glow**. SVG radyal gradient ile
+  çizilir, RN gölgesiyle değil: Android'de `elevation` kapalı olduğu için
+  platform gölgesi yalnız iOS'ta görünürdü.
+- **Tarih + ay çipi hero'nun içinde, üst köşelerde** (§16'nın bu maddesi
+  **korunur**). Çipler artık açık zeminde: koyu gece hapı yerine kartlarla aynı
+  `lightCard` malzemesi + koyu metin; ay çipi yine **altın vurgulu**.
+  "Beyaz çip kullanılmaz" kuralı korunur — bu düz beyaz bir hap değil, lila →
+  beyaz → krem geçişi taşıyan yarı saydam bir yüzeydir.
+
+#### Yazı — kürenin ALTINDA
+
+Ortalı ve **koyu** (`material.onAtmosphere`):
+
+| Rol | Kesim | Punto | Renk |
+|---|---|---|---|
+| Bitki adı | Cormorant Garamond 600 | 42px | `#4A3B52` |
+| Bilimsel ad | Cormorant Garamond italik 400 | 19px | `#6B5874` |
+| Editoryal cümle | Spectral 400 | 15px | `#5E4D68` |
+
+> **AA SAPMASI — KAYITLI.** Ürün sahibi bilimsel ad için `#7A6484` verdi. O
+> değer atmosferin en koyu durağında **3.86:1** kalıyor ve 19px/400 WCAG "büyük
+> metin" sayılmadığı için 4.5:1 eşiğini geçmiyor. "AA kontrast korunur" aynı
+> turun **değişmezler** listesinde olduğundan tonun hue değeri **birebir**
+> korunarak %12 koyultuldu (R:G:B oranı aynı: 0.924) → `#6B5874`, **4.70:1**.
+> Diğer iki renk verildiği gibi: ad 7.55:1, cümle 5.62:1.
+
+**Kontrast — scrim yerine ZEMİN.** Eski yönde yazı fotoğrafın üstündeydi, bu
+yüzden okunurluk bir karartma bandına bağlıydı. Artık yazının altında **fotoğraf
+yok**: açık ortamın üstünde koyu metin. Garanti hâlâ **konuma değil token'a**
+bağlıdır — en kötü hâl atmosferin **en koyu durağıdır** (koyu metin için zemin
+koyulaştıkça kontrast düşer; hale ve parıltı zemini yalnız açar). Hale/parıltı
+bileşiklenmiş hâlleri dahil ölçülen en kötü değer **4.68:1**.
+Kapılar: `__tests__/home-atmosphere-contrast.test.ts` (AA),
+`__tests__/hero-light-orb.test.ts` (geometri + "renk eklenmez"),
+`__tests__/light-card-contract.test.ts` (kart/çip malzemesi).
+
+#### Bu revizyonla uykuya alınanlar (hiçbiri silinmedi)
+
+- `material.heroAtmosphere` (mor-gece scrim + lila sis + altın huzme) ve
+  `material.onPanel` (koyu panel üstü açık metin) — Ana Sayfa'da tüketilmez.
+  Tazelik muhafızı: `__tests__/hero-scrim-contrast.test.ts` (yön, altın ışığın
+  yeri ve krom sınırı iddiaları **aktif** kalır).
+- §7'nin `heroHeight` değeri (280) ve `max(280, ekran × 0.40)` hesabı: küre
+  **sabit ölçülü** bir nesnedir, ekran yüksekliğinin oranı değil.
+- EK-C hattı zaten uykudaydı: `scripts/measure-hero-contrast.py`,
+  `__tests__/hero-text-contrast.test.ts`, `material.heroTextSafety`,
+  `material.heroStrip`, `__tests__/hero-strip-contrast.test.ts`.
+
+#### SİLİNENLER (ürün sahibi talimatı, 2026-11-12)
+
+Deneme anahtarının **tüm geçici kodu**: `src/domain-ui/hero-trial.ts`,
+`material.heroTrial` token grubu, `src/domain-ui/herb-hero-shadow.json`,
+hero'nun `__DEV__` A/B/C düğmesi ve token-gate'teki `hero-trial` istisnası.
+`scripts/extract-hero-shadow.py` (ölçüm üreticisi) **uykuda** — çıktısı artık
+tüketilmiyor, script silinmedi.
+
+<details>
+<summary><strong>TARİHSEL — 2026-09-18'in mor scrim tarifi (GEÇERSİZ)</strong></summary>
+
+Hero koyu/atmosferik bir görsel panelidir: tam genişlik, kenar boşluğu sıfır,
+ekranın üst ~%40'ı, köşe yuvarlaması yalnız altta. Cam plaka yok; görselin
+üstünde aşağı doğru koyulaşan mor-gece scrim, bitki adı doğrudan scrim üzerinde
+büyük beyaz Cormorant, altında italik bilimsel ad açık lila. Scrim iki parçaydı:
+(a) atmosfer, şeffaftan orta koyuya (`scrimMid` 0.52); (b) metin bandı, aynı
+scrim'in koyu ucu (0.88 → 0.94), panelin yüzdesine değil **ad bloğuna** bağlı,
+üstünde 48pt geçiş şeridi. Üst köşeden inen radyal altın ışık ambient katmanla
+birleşiyordu. En kötü hâl: ad 11.4:1, bilimsel ad 7.3:1, çip metni 7.3:1.
+
+> **KORUNAN DERS (yön değişti, ders değişmedi):** yüzdeye bağlı tek parça bir
+> scrim kontrastı garanti ETMİYORDU — 280pt'lik kısa bir hero'da iki satırlık
+> bir ad, opaklığın ~0.58 olduğu bölgeye çıkıyor ve beyaz yazı 3:1 civarına
+> düşüyordu. Garanti **konuma değil token'a** bağlanmalı. Yeni yön aynı dersi
+> uyguluyor: en kötü hâl atmosferin en koyu durağıdır, metnin ekranın neresinde
+> durduğu hesaba girmez.
+
+</details>
 
 ### Zemin, kartlar ve ortak dil
 
-- **Zemin:** düz krem yerine hafif **lila-krem dikey gradient** + **%2-3 doku**
-  (`material.ambientTint` + `material.texture.background`). Bu bir TONLAMA'dır,
-  koyulaşma değil — krom açık kalır (§3).
-- **Kartlar:** hafif şeffaf beyaz (`glass.mist` tint'i) + **ince altın hairline**
-  (`borderTone.gold`). Söz kartında **parşömen dokusu belirgin**:
-  `texture.parchment` 0.05 → **0.08**.
+> **REVİZYON 2026-11-12 — KAPSAM UYARISI.** Ürün sahibi bu turda **yalnız Ana
+> Sayfa'nın** giydirilmesini istedi ("dört ekranı birden yapma; önce bunu
+> telefonda göreceğim"). Bu yüzden aşağıdaki iki madde artık **ekran başına
+> ayrışır**: Ana Sayfa'nın zemini `HomeAtmosphere`, kartları `lightCard`
+> malzemesidir (yukarı bakın); **Keşif / Bahçe / Sohbet aşağıdaki tarifte
+> kalır** ve bu turda değişmedi. Dil beğenilirse diğer üç ekrana da aynı
+> malzeme uygulanacak — o zaman bu ayrışma kapanır.
+
+- **Zemin (Keşif/Bahçe/Sohbet):** düz krem yerine hafif **lila-krem dikey
+  gradient** + **%2-3 doku** (`material.ambientTint` +
+  `material.texture.background`). Bu bir TONLAMA'dır, koyulaşma değil — krom
+  açık kalır (§3). *Ana Sayfa bunun yerine beş duraklı ortam geçişini kullanır.*
+- **Kartlar (Keşif/Bahçe/Sohbet):** hafif şeffaf beyaz (`glass.mist` tint'i) +
+  **ince altın hairline** (`borderTone.gold`). Söz kartında **parşömen dokusu
+  belirgin**: `texture.parchment` 0.05 → **0.08**. *Ana Sayfa'da kartlar
+  `tone="luminous"`: 135° katmanlı gradient + 1px beyaz kenar + 26px köşe +
+  yumuşak lila-mor gölge + üst kenar iç parlaklığı. Söz kartı `grain` ile
+  parşömen dokusunu KORUR — "her kartta renk geçişi" ile "söz kartında doku
+  belirgin" birlikte yaşar.*
 - **Keşif / Bahçe / Sohbet aynı görsel dilde.** Üçü de `ScreenShell` + kendi
   ekran sözleşmesi (§7) + `AmbientBackground` kullanır. Keşif'in eski
   `useWidthClass` marjları (20/24/32) kanonla çelişiyordu; ekran spec'e taşındı

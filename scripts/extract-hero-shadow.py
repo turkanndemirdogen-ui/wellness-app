@@ -1,6 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
+extract-hero-shadow.py — UYKUDA (2026-11-12).
+
+DURUM: bu script'in çıktısı (mobile/src/domain-ui/herb-hero-shadow.json) ARTIK
+TÜKETİLMİYOR. Hero karartma denemesi (A/B/C) kapandı ve kazanan "Işık Küresi"
+yönü oldu: hero'da karartma yok, fotoğrafın rengine hiçbir renk eklenmiyor,
+atmosfer arka plan katmanından geliyor (15 §16.3, 2026-11-12 revizyonu).
+Deneme kodu ve JSON çıktısı silindi; script KALICI SİLME YASAĞI gereği duruyor
+(kök CLAUDE.md) — gölge tabanlı bir yerleşim geri dönerse ölçüm hattı hazır.
+Çalıştırmak bugün hiçbir şeyi beslemez.
+
 extract-hero-shadow.py — hero deneme seçeneği B için bitki başına "kendi gölgesi".
 
 NE YAPAR: canlı varlık kaydındaki (content/bitki-gorselleri.json) her görselin
